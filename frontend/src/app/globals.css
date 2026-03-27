@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 24 95% 53%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 160 84% 39%;
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  /* Mobile-native feel */
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Hide scrollbar for mobile-app feel */
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  /* Custom selection color */
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+    color: hsl(var(--foreground));
+  }
+
+  /* Input focus styles for mobile */
+  input, textarea, select {
+    @apply outline-none;
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+}
+
+@layer components {
+  .container-app {
+    @apply max-w-lg mx-auto px-4;
+  }
+
+  .btn-primary {
+    @apply bg-primary-500 text-white font-semibold rounded-2xl px-6 py-3
+           hover:bg-primary-600 active:scale-[0.98] transition-all duration-150
+           shadow-sm hover:shadow-md;
+  }
+
+  .btn-accent {
+    @apply bg-accent-500 text-white font-semibold rounded-2xl px-6 py-3
+           hover:bg-accent-600 active:scale-[0.98] transition-all duration-150;
+  }
+
+  .card {
+    @apply bg-white rounded-3xl shadow-card hover:shadow-card-hover
+           transition-all duration-200 overflow-hidden;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .badge-new {
+    @apply badge bg-blue-100 text-blue-700;
+  }
+
+  .badge-packing {
+    @apply badge bg-yellow-100 text-yellow-700;
+  }
+
+  .badge-shipping {
+    @apply badge bg-purple-100 text-purple-700;
+  }
+
+  .badge-delivered {
+    @apply badge bg-primary-100 text-primary-700;
+  }
+
+  .badge-canceled {
+    @apply badge bg-red-100 text-red-700;
+  }
+
+  .glass {
+    @apply bg-white/80 backdrop-blur-xl;
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0.5rem);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+
+  .animate-press {
+    transition: transform 0.1s ease;
+  }
+  .animate-press:active {
+    transform: scale(0.97);
+  }
+}

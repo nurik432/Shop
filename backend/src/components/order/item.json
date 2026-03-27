@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_order_items",
+  "info": {
+    "displayName": "Order Item",
+    "icon": "shoppingCart",
+    "description": "Individual item in an order"
+  },
+  "options": {},
+  "attributes": {
+    "quantity": {
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "default": 1
+    },
+    "price_at_purchase": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "product": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::product.product"
+    }
+  }
+}

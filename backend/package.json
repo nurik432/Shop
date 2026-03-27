@@ -1,0 +1,28 @@
+{
+  "name": "shop-backend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Express delivery platform — Strapi 5 backend",
+  "scripts": {
+    "develop": "strapi develop",
+    "start": "strapi start",
+    "build": "strapi build",
+    "strapi": "strapi",
+    "seed": "node seed/seed.js"
+  },
+  "dependencies": {
+    "@strapi/strapi": "^5.12.0",
+    "@strapi/plugin-users-permissions": "^5.12.0",
+    "@strapi/plugin-cloud": "^5.12.0",
+    "better-sqlite3": "^11.0.0"
+  },
+  "author": "",
+  "license": "MIT",
+  "strapi": {
+    "uuid": "shop-delivery-platform"
+  },
+  "engines": {
+    "node": ">=18.0.0 <=22.x.x",
+    "npm": ">=6.0.0"
+  }
+}
